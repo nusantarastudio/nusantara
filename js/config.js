@@ -4,9 +4,9 @@
  * Selama masih kosong, tombol menampilkan pesan "belum tersedia".
  */
 window.NUSANTARA_LINKS = {
-  sandekala: "",
-  discord: "",
-  robloxCommunity: "",
+  sandekala: "https://www.roblox.com/games/123436891887962",
+  discord: "https://discord.gg/MVya5hHWAV",
+  robloxCommunity: "https://www.roblox.com/communities/200192213/NUSANTARA-OFFICIAL",
   tiktok: "",
   podcastRoblox: ""
 };
