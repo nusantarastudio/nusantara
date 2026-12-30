@@ -7,6 +7,6 @@ window.NUSANTARA_LINKS = {
   sandekala: "https://www.roblox.com/games/123436891887962",
   discord: "https://discord.gg/MVya5hHWAV",
   robloxCommunity: "https://www.roblox.com/communities/200192213/NUSANTARA-OFFICIAL",
-  tiktok: "",
+  tiktok: "https://www.tiktok.com/@nusantaracommunity.id",
   podcastRoblox: ""
 };
