@@ -1,0 +1,618 @@
+/* NUSANTARA · halaman profil (tentang/index.html) */
+
+:root {
+  --bar-h: 60px;
+  --content: min(100% - 40px, var(--max-content));
+  --bar-w: min(100% - 40px, var(--max-content) + 48px);
+}
+
+.wrap {
+  width: var(--content);
+  margin-inline: auto;
+}
+
+/* ---------- Navbar ---------- */
+
+.bar {
+  position: relative;
+  z-index: 20;
+  background: var(--bg);
+}
+
+.js .bar {
+  position: sticky;
+  top: 0;
+}
+
+.bar__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--bar-w);
+  min-height: var(--bar-h);
+  margin-inline: auto;
+}
+
+.bar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--heading);
+  font: 700 .9375rem/1.1 var(--brand);
+  letter-spacing: .16em;
+}
+
+.bar__brand img {
+  width: 26px;
+}
+
+.menu-btn {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--heading);
+  cursor: pointer;
+}
+
+.js .menu-btn {
+  display: grid;
+}
+
+.menu-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.menu-btn path {
+  transition: transform 160ms var(--ease);
+}
+
+.menu-btn path:first-child {
+  transform-origin: 12px 8px;
+}
+
+.menu-btn path:last-child {
+  transform-origin: 12px 16px;
+}
+
+.menu-btn[aria-expanded="true"] path:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.menu-btn[aria-expanded="true"] path:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+.nav {
+  width: 100%;
+  padding-bottom: 16px;
+}
+
+.js .nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  max-height: calc(100vh - var(--bar-h));
+  overflow-y: auto;
+  padding: 4px 20px 20px;
+  border-block: 1px solid var(--card-border);
+  background: var(--bg);
+}
+
+.js .nav:not(.is-open) {
+  display: none;
+}
+
+.nav__list > li + li {
+  border-top: 1px solid var(--link-bg);
+}
+
+.nav__list > li:last-child {
+  border-top: 0;
+  padding-top: 10px;
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--text);
+  font: 500 .9375rem/1.4 var(--sans);
+}
+
+.nav__link span {
+  border-bottom: 1px solid transparent;
+}
+
+.nav__link[aria-current] {
+  color: var(--heading);
+}
+
+.nav__link[aria-current] span {
+  border-bottom-color: currentColor;
+}
+
+.nav__cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding-inline: 14px;
+  border-radius: 8px;
+  background: var(--cta);
+  color: var(--on-cta);
+  font: 700 .9375rem/1.2 var(--sans);
+  letter-spacing: -.015em;
+  transition: background-color 160ms var(--ease), transform 90ms var(--ease);
+}
+
+.nav__cta .arrow {
+  width: 12px;
+  height: 12px;
+  stroke-width: 3.2;
+  transition: transform 160ms var(--ease);
+}
+
+.nav__cta:active {
+  transform: scale(.985);
+}
+
+/* ---------- Pembuka ---------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(280px, 25vw, 360px);
+  min-height: min-content;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero .scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  animation: muncul 280ms ease-out;
+}
+
+.hero .scene__art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 24%;
+}
+
+.hero .mist {
+  top: 24%;
+  height: 62%;
+  opacity: .35;
+}
+
+.hero .scene::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(ellipse 62% 40% at 50% 80%, rgb(0 0 0 / .62), rgb(0 0 0 / .34) 55%, transparent);
+}
+
+.hero__text {
+  padding: 120px 20px clamp(28px, 3vw, 44px);
+  text-align: center;
+}
+
+.hero__label {
+  color: var(--heading);
+  font: 500 clamp(.65rem, .57rem + .34vw, .875rem)/1.5 var(--mono);
+  letter-spacing: .12em;
+}
+
+.hero__title {
+  margin-top: 8px;
+  color: var(--heading);
+  font: 400 clamp(1.2rem, .95rem + 1.08vw, 1.95rem)/1.35 var(--mono);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+/* ---------- Bagian ---------- */
+
+.section {
+  padding-top: clamp(44px, 32px + 1.6vw, 52px);
+  scroll-margin-top: calc(var(--bar-h) - 14px);
+}
+
+.section__title {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 24px);
+  color: var(--heading);
+  font: 700 clamp(1.4rem, 1.2rem + .84vw, 2rem)/1.2 var(--sans);
+  letter-spacing: -.012em;
+}
+
+.section__title::after {
+  content: "";
+  flex: 1 1 24px;
+  min-width: 24px;
+  height: 1px;
+  background: var(--rule-strong);
+}
+
+.about {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.about p,
+.prose {
+  max-width: 62ch;
+}
+
+.keep {
+  white-space: nowrap;
+}
+
+/* ---------- Kartu program ---------- */
+
+.cards {
+  display: grid;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px 22px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  background: var(--card);
+}
+
+.card__art {
+  width: auto;
+  height: 100px;
+}
+
+.card__title {
+  margin-top: 10px;
+  color: var(--heading);
+  font: 700 clamp(1.25rem, 1.12rem + .5vw, 1.625rem)/1.25 var(--sans);
+  letter-spacing: -.008em;
+}
+
+.card p {
+  margin-top: 8px;
+}
+
+.card .text-link {
+  margin-top: auto;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  color: var(--heading);
+  font: 500 clamp(.8125rem, .78rem + .17vw, .9375rem)/1.45 var(--mono);
+}
+
+.text-link__in {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+}
+
+.text-link .arrow {
+  width: 11px;
+  height: 11px;
+  margin-right: 1px;
+  stroke-width: 2.4;
+  transition: transform 160ms var(--ease);
+}
+
+.text-link:active .text-link__in {
+  transform: scale(.985);
+}
+
+/* ---------- Antologi ---------- */
+
+.games__intro {
+  margin-top: 12px;
+}
+
+.games {
+  margin-top: 16px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.game {
+  display: grid;
+  gap: 16px;
+  padding-block: 14px 18px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.game__art {
+  width: 100%;
+  aspect-ratio: 2.25;
+  border-radius: var(--radius-art);
+  object-fit: cover;
+}
+
+.game__meta {
+  color: var(--text);
+  font: 500 clamp(.6875rem, .64rem + .25vw, .875rem)/1.4 var(--mono);
+  letter-spacing: .08em;
+  white-space: pre-wrap;
+}
+
+.game__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 16px;
+  margin-top: 6px;
+  color: var(--heading);
+  font: 700 clamp(1.3125rem, 1.14rem + .7vw, 1.75rem)/1.25 var(--sans);
+  letter-spacing: -.008em;
+}
+
+.game__status {
+  color: var(--text);
+  font: 500 clamp(.6875rem, .65rem + .2vw, .8125rem)/1.4 var(--mono);
+  letter-spacing: .08em;
+}
+
+.game__desc {
+  max-width: 64ch;
+  margin-top: 8px;
+}
+
+.game .text-link {
+  margin-top: 2px;
+}
+
+.prose {
+  margin-top: 16px;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  width: var(--bar-w);
+  margin: 40px auto 0;
+  padding-block: 18px calc(28px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule-strong);
+}
+
+.footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer__brand img {
+  width: 30px;
+}
+
+.footer__brand p {
+  color: var(--text);
+  font: 400 .8125rem/1.55 var(--mono);
+  text-wrap: balance;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+  margin-top: 10px;
+}
+
+.footer .text-link__in {
+  gap: 7px;
+}
+
+/* ---------- Hover ---------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .nav__link:hover span {
+    border-bottom-color: var(--rule);
+  }
+
+  .nav__link[aria-current]:hover span {
+    border-bottom-color: currentColor;
+  }
+
+  .nav__cta:hover {
+    background: var(--cta-hover);
+  }
+
+  .nav__cta:hover .arrow,
+  .text-link:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .text-link:hover .arrow--up {
+    transform: translateY(-2px);
+  }
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 768px) {
+  :root {
+    --content: min(87.6%, var(--max-content));
+    /* Navbar dan footer di mockup sedikit lebih lebar daripada isi */
+    --bar-w: min(91.6%, var(--max-content) + 48px);
+  }
+
+  .hero {
+    height: clamp(260px, 25vw, 360px);
+  }
+
+  .hero .scene__art {
+    object-position: 50% 24%;
+  }
+
+  .about,
+  .cards {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .about {
+    column-gap: clamp(28px, 5vw, 64px);
+  }
+
+  .cards {
+    gap: 24px;
+  }
+
+  .card {
+    padding: 14px clamp(22px, 2.6vw, 38px) 12px;
+  }
+
+  .card__art {
+    height: 110px;
+  }
+
+  .game {
+    grid-template-columns: 38fr 62fr;
+    gap: clamp(22px, 2.6vw, 36px);
+    padding-block: 13px;
+  }
+
+  .game__text {
+    padding-top: 2px;
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 32px;
+    padding-top: 10px;
+  }
+
+  .footer__links {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Laptop ---------- */
+
+@media (min-width: 900px) {
+  :root {
+    --bar-h: 76px;
+  }
+
+  .bar__in {
+    flex-wrap: nowrap;
+  }
+
+  .bar__brand {
+    gap: 16px;
+    font-size: 1.3125rem;
+  }
+
+  .bar__brand img {
+    width: 36px;
+  }
+
+  .js .menu-btn {
+    display: none;
+  }
+
+  .nav,
+  .js .nav,
+  .js .nav:not(.is-open) {
+    position: static;
+    display: block;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+  }
+
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 2.6vw, 38px);
+  }
+
+  .nav__list > li + li {
+    border-top: 0;
+  }
+
+  .nav__list > li:last-child {
+    padding-top: 0;
+  }
+
+  .nav__link {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  .nav__cta {
+    min-height: 36px;
+    font-size: .875rem;
+  }
+
+  /* Bidang sentuh tetap 44 px walau tampilannya ramping seperti mockup */
+  .nav__cta::before {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
+
+  .about p,
+  .card p,
+  .game__desc,
+  .prose,
+  .games__intro {
+    font-size: clamp(1.0625rem, .9rem + .28vw, 1.125rem);
+  }
+
+  /* Lebar baris disetel agar pemenggalan kata mengikuti mockup */
+  .about p {
+    max-width: 26em;
+  }
+
+  .prose {
+    max-width: 46em;
+  }
+
+  .card p {
+    max-width: 24em;
+  }
+
+  .game__desc {
+    max-width: 34.4em;
+  }
+}

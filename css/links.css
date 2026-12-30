@@ -1,0 +1,191 @@
+/* NUSANTARA · halaman daftar tautan (index.html)
+   Seluruh ukuran mengikuti lebar kolom (--w), sama seperti panel kiri mockup. */
+
+:root {
+  --w: min(100vw, 500px);
+}
+
+.links-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+
+.links-page .scene {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--w);
+  aspect-ratio: 524 / 330;
+  overflow: hidden;
+  transform: translateX(-50%);
+  animation: muncul 280ms ease-out;
+}
+
+.links-page .scene__art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.links-page .mist {
+  top: 34%;
+  height: 52%;
+  opacity: .5;
+}
+
+.links {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--w);
+  padding-top: calc(var(--w) * .352);
+}
+
+.links__logo {
+  width: calc(var(--w) * .211);
+}
+
+.links__brand {
+  margin-top: calc(var(--w) * .011);
+  padding-left: .225em;
+  color: var(--heading);
+  font: 700 clamp(1.55rem, calc(var(--w) * .082), 2.5rem)/1.1 var(--brand);
+  letter-spacing: .225em;
+  white-space: nowrap;
+}
+
+.links__sub {
+  margin-top: calc(var(--w) * .008);
+  padding-inline: 12px;
+  color: var(--heading);
+  font: 400 clamp(.75rem, calc(var(--w) * .0372), 1.125rem)/1.45 var(--mono);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.links__list {
+  display: grid;
+  gap: clamp(10px, calc(var(--w) * .0265), 13px);
+  width: 87%;
+  margin-top: calc(var(--w) * .092);
+}
+
+.btn {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 20px;
+  /* Jarak dalam menyusut lebih dulu, baik di HP kecil maupun saat huruf diperbesar */
+  column-gap: clamp(10px, calc(var(--w) * .2 - 52px - (1rem - 16px) * 1.5), 33px);
+  align-items: center;
+  min-height: clamp(54px, calc(var(--w) * .1385), 68px);
+  padding: 2px clamp(12px, calc(var(--w) * .15 - 35px - (1rem - 16px) * .8), 30px);
+  border-radius: var(--radius-link);
+  background: var(--link-bg);
+  color: var(--heading);
+  font: 700 clamp(1rem, calc(var(--w) * .0436), 1.25rem)/1.25 var(--sans);
+  letter-spacing: -.002em;
+  transition: background-color 160ms var(--ease), transform 90ms var(--ease);
+}
+
+.btn--cta {
+  min-height: clamp(60px, calc(var(--w) * .154), 76px);
+  background: var(--cta);
+  color: var(--on-cta);
+}
+
+.btn__icon {
+  justify-self: center;
+  width: 32px;
+  max-width: none;
+}
+
+.btn__icon--bambu {
+  width: 37px;
+}
+
+.btn__icon--roblox {
+  width: 28px;
+}
+
+.btn__icon--tiktok {
+  width: 31px;
+}
+
+.btn__icon--logo {
+  width: 29px;
+}
+
+.btn .arrow {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+  transition: transform 160ms var(--ease);
+}
+
+.btn--cta .arrow {
+  stroke-width: 2.3;
+}
+
+.btn:active {
+  transform: scale(.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: var(--link-hover);
+  }
+
+  .btn--cta:hover {
+    background: var(--cta-hover);
+  }
+
+  .btn:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .btn:hover .arrow--right {
+    transform: translateX(2px);
+  }
+}
+
+.links__tagline {
+  width: 100%;
+  margin-top: calc(var(--w) * .13);
+  padding-inline: 12px;
+  color: var(--heading);
+  font: 400 clamp(.6875rem, calc(var(--w) * .0308), .9375rem)/1.6 var(--mono);
+  letter-spacing: .015em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Mulai di sini kolom berhenti melebar dan tepi panorama melebur ke latar */
+@media (min-width: 501px) {
+  .links-page .scene {
+    width: min(100vw, 580px);
+    top: -10px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
+  }
+
+  .btn {
+    grid-template-columns: 40px minmax(0, 1fr) 22px;
+  }
+
+  .btn__icon { width: 38px; }
+  .btn__icon--bambu { width: 46px; }
+  .btn__icon--roblox { width: 34px; }
+  .btn__icon--tiktok { width: 37px; }
+  .btn__icon--logo { width: 35px; }
+
+  .btn .arrow {
+    width: 22px;
+    height: 22px;
+  }
+}
