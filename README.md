@@ -41,7 +41,7 @@ Timpa berkas dengan nama dan rasio yang sama. Kalau ukurannya berubah, sesuaikan
 | `assets/illustrations/panorama-2048.webp`, `-3072.webp` | Panorama halaman profil | 2048 × 572, 3072 × 858 |
 | `assets/illustrations/kabut.svg` | Lapisan kabut yang bergerak | vektor |
 | `assets/illustrations/podcast.webp`, `diskusi.webp` | Kartu Ruang komunitas | tinggi 365, transparan |
-| `assets/illustrations/sandekala.webp`, `mr-gepeng.webp` | Antologi game | rasio sekitar 2.25 : 1 |
+| `assets/illustrations/sandekala.webp`, `pasar-setan-lawu.webp` | Antologi game | rasio sekitar 2.25 : 1 |
 
 ## Menambah game
 
